@@ -28,6 +28,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: 'Cormorant Garamond', 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', serif;
   font-weight: 400;
+  font-size: 17px;
   color: var(--text-dark);
   line-height: 1.65;
   background: var(--bg-warm);
@@ -78,8 +79,8 @@ body::after {
 }
 .nav-links { display: flex; gap: 24px; }
 .nav-links a {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
   font-weight: 400;
   color: rgba(245, 237, 224, 0.55);
   text-decoration: none;
@@ -94,7 +95,7 @@ body::after {
 .section.cream { background: var(--bg-cream); }
 
 .label-accent {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
