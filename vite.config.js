@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         menu: resolve(__dirname, 'menu.html'),
+        order: resolve(__dirname, 'order.html'),
         visit: resolve(__dirname, 'visit.html'),
         about: resolve(__dirname, 'about.html'),
       },
