@@ -80,7 +80,7 @@ body::after {
 .nav-links { display: flex; gap: 24px; }
 .nav-links a {
   font-family: 'Cormorant Garamond', 'Segoe UI', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--text-body);
   text-decoration: none;
@@ -580,7 +580,7 @@ h2 {
     opacity: 1;
   }
   .nav-links a {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 600;
     color: var(--text-dark);
     letter-spacing: 1px;
