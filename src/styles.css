@@ -566,15 +566,18 @@ h2 {
     display: none;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(250, 243, 232, 0.98);
+    background: linear-gradient(160deg, #faf3e8 0%, #efe6d5 50%, #e8dcc8 100%);
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 32px;
     z-index: 105;
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
   .nav-links.open {
     display: flex;
+    opacity: 1;
   }
   .nav-links a {
     font-size: 22px;
