@@ -580,8 +580,14 @@ h2 {
     opacity: 1;
   }
   .nav-links a {
-    font-size: 22px;
-    font-weight: 500;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 1px;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--accent);
   }
 }
 
