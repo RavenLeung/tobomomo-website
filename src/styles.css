@@ -66,12 +66,15 @@ body::after {
   height: 56px;
 }
 .nav-brand {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: rgba(245, 237, 224, 0.92);
+  display: flex;
+  align-items: center;
   text-decoration: none;
+  line-height: 1;
+}
+.nav-brand img {
+  display: block;
+  height: 32px;
+  width: auto;
 }
 .nav-links { display: flex; gap: 24px; }
 .nav-links a {
