@@ -75,13 +75,13 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('map', { scrollWheelZoom: false }).setView([-37.81258, 144.96460], 17);
+const map = L.map('map', { scrollWheelZoom: false }).setView([-37.812407, 144.964953], 18);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>, &copy; <a href="https://carto.com/">CARTO</a>',
   subdomains: 'abcd',
   maxZoom: 20,
 }).addTo(map);
-L.marker([-37.81258, 144.96460], {
+L.marker([-37.812407, 144.964953], {
   icon: L.divIcon({
     className: '',
     html: '<span style="font-size:36px; line-height:1;">🏪</span>',
@@ -96,7 +96,7 @@ map.on('click', () => { map.scrollWheelZoom.enable(); });
 map.on('mouseout', () => { map.scrollWheelZoom.disable(); });
 </script>
 <p style="text-align:center; margin-top:12px; font-size:14px; color:var(--text-light);">
-  <a href="https://www.google.com/maps/dir/?api=1&destination=237+Swanston+St+Melbourne+VIC+3000" target="_blank" rel="noopener" style="color:var(--text-body); text-decoration:underline; text-underline-offset:3px;">
+  <a href="https://www.google.com/maps/dir/?api=1&destination=-37.812407,144.964953" target="_blank" rel="noopener" style="color:var(--text-body); text-decoration:underline; text-underline-offset:3px;">
     Open in Google Maps &rarr;
   </a>
 </p>
