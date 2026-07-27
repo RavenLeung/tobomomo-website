@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online  · TOBOMOMO</title>
+  <style>
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ─── Product Section ─── */
+    .order-category {
+      margin-bottom: 40px;
+    }
+    .order-category h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .order-category .cat-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      transition: box-shadow 0.2s;
+    }
+    .order-item:hover {
+      box-shadow: var(--shadow-warm);
+    }
+    .order-item .info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+    .order-item .info p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    .order-item .info .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .order-item .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .order-item .controls button {
+      width: 28px; height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--bg-warm);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .order-item .controls button:hover {
+      background: var(--bg-cream);
+    }
+    .order-item .controls .qty {
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 20px;
+      text-align: center;
+      color: var(--text-dark);
+    }
+    .order-item .controls .add-btn {
+      font-family: 'Cormorant Garamond', serif;
+      width: auto;
+      border-radius: 6px;
+      padding: 0 14px;
+      height: 30px;
+      background: var(--accent);
+      color: rgba(245,237,224,0.92);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      gap: 4px;
+    }
+    .order-item .controls .add-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* ─── Cart Sidebar ─── */
+    .cart-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: var(--shadow-warm);
+    }
+    .cart-sidebar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-empty {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: var(--text-light);
+      text-align: center;
+      padding: 24px 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .cart-item:last-of-type {
+      border-bottom: none;
+    }
+    .cart-item .ci-left {
+      flex: 1;
+    }
+    .cart-item .ci-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .cart-item .ci-qty {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .cart-item .ci-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 40px;
+      text-align: right;
+    }
+    .cart-item .ci-remove {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px;
+      line-height: 1;
+    }
+    .cart-item .ci-remove:hover {
+      color: var(--accent);
+    }
+    .cart-total {
+      font-family: 'Cormorant Garamond', serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0 4px;
+      border-top: 2px solid var(--text-dark);
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .cart-total .total-amount {
+      color: var(--accent);
+    }
+
+    /* ─── Pickup Form ─── */
+    .pickup-form {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .pickup-form label {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+    .pickup-form label:first-child {
+      margin-top: 0;
+    }
+    .pickup-form input,
+    .pickup-form select {
+      font-family: 'Cormorant Garamond', serif;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-warm);
+      color: var(--text-dark);
+    }
+    .pickup-form input:focus,
+    .pickup-form select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .pickup-form .btn-submit {
+      font-family: 'Cormorant Garamond', serif;
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--accent);
+      color: rgba(245,237,224,0.92);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pickup-form .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+    .pickup-form .btn-submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ─── Confirmation ─── */
+    .confirmation {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .confirmation.show {
+      display: block;
+    }
+    .confirmation .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    .confirmation h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .confirmation p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: var(--text-body);
+      margin-bottom: 4px;
+    }
+    .confirmation .order-ref {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 12px 0;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+      .cart-sidebar {
+        position: static;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="/assets/styles-BQGMISUf.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-brand"><img src="/images/tobomomo.svg" alt="TOBOMOMO" style="height:32px; vertical-align:middle;"></a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/menu.html">Menu</a>
+      <a href="/order.html" class="active">Order</a>
+      <a href="/visit.html">Visit</a>
+      <a href="/about.html">About</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Order Online</h1>
+  <p>Pre-order for pickup. Made fresh when you arrive.</p>
+</div>
+
+<section class="section warm">
+  <div class="container">
+
+    <!-- ═══ Confirmation (hidden by default) ═══ -->
+    <div class="confirmation" id="confirmation">
+      <div class="icon">&checkmark;</div>
+      <h2>Order Placed</h2>
+      <p>Your order has been received. We will have it ready at your selected pickup time.</p>
+      <div class="order-ref" id="orderRef">TOB-0000</div>
+      <p id="confirmPickupInfo"></p>
+      <p style="font-size: 13px; color: var(--text-light); margin-top: 12px;">A confirmation will be sent to your email.</p>
+      <a href="/order.html" class="btn" style="margin-top: 20px;" onclick="resetOrder()">Place Another Order</a>
+    </div>
+
+    <!-- ═══ Order Grid ═══ -->
+    <div id="orderContent">
+      <div class="order-grid">
+
+        <!-- ── Left: Products ── -->
+        <div>
+
+          <!-- Ice Rolls -->
+          <div class="order-category" data-category="ice-rolls">
+            <h2>Fruit Ice Rolls</h2>
+            <p class="cat-desc">Made to order on a cold pan</p>
+            <div class="order-item">
+              <div class="info">
+                <h3>Mango Passion Ice Roll</h3>
+                <p>Fresh mango, passionfruit, cream base, honey drizzle</p>
+                <div class="price">$12</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Mango Passion Ice Roll', 12)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Strawberry Matcha Ice Roll</h3>
+                <p>Strawberry, matcha, cream base, mochi pieces</p>
+                <div class="price">$13</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Strawberry Matcha Ice Roll', 13)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Mixed Berry Yogurt Roll</h3>
+                <p>Blueberry, raspberry, strawberry yoghurt base, granola</p>
+                <div class="price">$13</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Mixed Berry Yogurt Roll', 13)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frozen Yogurt -->
+          <div class="order-category" data-category="yogurt">
+            <h2>Frozen Yogurt</h2>
+            <p class="cat-desc">Creamy, refreshing, made with real yogurt</p>
+            <div class="order-item">
+              <div class="info">
+                <h3>Frozen Yogurt Bites (6 pcs)</h3>
+                <p>Assorted fruit flavours</p>
+                <div class="price">$9</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Frozen Yogurt Bites', 9)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Yogurt &amp; Granola Cup</h3>
+                <p>House granola and fresh seasonal fruit</p>
+                <div class="price">$11</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Yogurt & Granola Cup', 11)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Berry Yogurt Bowl</h3>
+                <p>Mixed berries, honey, crushed nuts</p>
+                <div class="price">$12</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Berry Yogurt Bowl', 12)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Freeze-Dried Fruit -->
+          <div class="order-category" data-category="fruit">
+            <h2>Freeze-Dried Fruit</h2>
+            <p class="cat-desc">Crunchy, intense flavour</p>
+            <div class="order-item">
+              <div class="info">
+                <h3>Mini Pack (single flavour)</h3>
+                <p>Mango, Strawberry, Peach or Apple</p>
+                <div class="price">$4</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Mini Pack', 4)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Tasting Trio (3 packs)</h3>
+                <p>Mix and match any flavours</p>
+                <div class="price">$10</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Tasting Trio', 10)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Fruit Crunch Pouch (large)</h3>
+                <p>Mango Crunch or Strawberry Yogurt</p>
+                <div class="price">$12</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Fruit Crunch Pouch', 12)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento -->
+          <div class="order-category" data-category="bento">
+            <h2>Japanese Bento</h2>
+            <p class="cat-desc">Made fresh daily. Ready to heat.</p>
+            <div class="order-item">
+              <div class="info">
+                <h3>Teriyaki Chicken Bento</h3>
+                <p>Grilled chicken, rice, pickled vegetables</p>
+                <div class="price">$14</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Teriyaki Chicken Bento', 14)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Grilled Salmon Bento</h3>
+                <p>Miso-glazed salmon, rice, edamame</p>
+                <div class="price">$16</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Grilled Salmon Bento', 16)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Katsu Curry Bento</h3>
+                <p>Crispy chicken katsu, Japanese curry, rice</p>
+                <div class="price">$15</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Katsu Curry Bento', 15)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Vegetable Yaki Udon Bento</h3>
+                <p>Stir-fried udon, seasonal vegetables</p>
+                <div class="price">$13</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Vegetable Yaki Udon Bento', 13)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gift Boxes -->
+          <div class="order-category" data-category="gifts">
+            <h2>Gift Boxes</h2>
+            <p class="cat-desc">Take a piece of TOBOMOMO home</p>
+            <div class="order-item">
+              <div class="info">
+                <h3>Fruit Lover Gift Box</h3>
+                <p>Assorted freeze-dried fruit, tasting trio, mini crunch pouch</p>
+                <div class="price">$28</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Fruit Lover Gift Box', 28)">+ Add</button>
+              </div>
+            </div>
+            <div class="order-item">
+              <div class="info">
+                <h3>Melbourne Collection (limited)</h3>
+                <p>Seasonal fruit selection, curated by our team</p>
+                <div class="price">$38</div>
+              </div>
+              <div class="controls">
+                <button class="add-btn" onclick="addToCart('Melbourne Collection', 38)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Right: Cart + Form ── -->
+        <div>
+          <div class="cart-sidebar" id="cartSidebar">
+            <h3>Your Order</h3>
+            <div id="cartItems">
+              <div class="cart-empty">Your cart is empty</div>
+            </div>
+            <div id="cartTotalArea" style="display:none;">
+              <div class="cart-total">
+                <span>Total</span>
+                <span class="total-amount" id="cartTotal">$0</span>
+              </div>
+            </div>
+
+            <div class="pickup-form" id="pickupFormArea" style="display:none;">
+              <label for="pickupTime">Pickup Time</label>
+              <select id="pickupTime">
+                <option value="">Select a time...</option>
+              </select>
+
+              <label for="custName">Name</label>
+              <input type="text" id="custName" placeholder="Your name" />
+
+              <label for="custPhone">Phone</label>
+              <input type="tel" id="custPhone" placeholder="04xx xxx xxx" />
+
+              <label for="custEmail">Email</label>
+              <input type="email" id="custEmail" placeholder="you@email.com" />
+
+              <label for="custNotes">Notes (optional)</label>
+              <input type="text" id="custNotes" placeholder="Allergies, preferences..." />
+
+              <button class="btn-submit" id="submitOrder" onclick="placeOrder()">Place Order</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>TOBOMOMO</h3>
+        <p>Fruit ice rolls, freeze-dried fruit<br>and Japanese bento on Swanston St.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <a href="/">Home</a>
+        <a href="/menu.html">Menu</a>
+        <a href="/order.html">Order</a>
+        <a href="/visit.html">Visit</a>
+        <a href="/about.html">About</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>237 Swanston St, Melbourne</p>
+        <p>customer@ja2square.com.au</p>
+        <p>+61 (0) 3 9969 7878</p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>CHERRY (AUSTRALIA) HOLDINGS PTY LTD  · ABN 33 664 058 628</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════ Order State ═══════
+let cart = [];
+
+function loadCart() {
+  try {
+    const saved = localStorage.getItem('tobomomo_cart');
+    if (saved) cart = JSON.parse(saved);
+  } catch(e) {}
+}
+
+function saveCart() {
+  localStorage.setItem('tobomomo_cart', JSON.stringify(cart));
+}
+
+// ═══════ Cart Operations ═══════
+function addToCart(name, price) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  saveCart();
+  renderCart();
+  animateCart();
+}
+
+function removeFromCart(name) {
+  cart = cart.filter(item => item.name !== name);
+  saveCart();
+  renderCart();
+}
+
+function changeQty(name, delta) {
+  const item = cart.find(i => i.name === name);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeFromCart(name);
+  } else {
+    saveCart();
+    renderCart();
+  }
+}
+
+function getTotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+// ═══════ Render ═══════
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const totalArea = document.getElementById('cartTotalArea');
+  const formArea = document.getElementById('pickupFormArea');
+  const totalEl = document.getElementById('cartTotal');
+
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+    totalArea.style.display = 'none';
+    formArea.style.display = 'none';
+    return;
+  }
+
+  let html = '';
+  cart.forEach(item => {
+    html += `
+      <div class="cart-item">
+        <div class="ci-left">
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-qty">
+            <button class="ci-remove" onclick="changeQty('${item.name}', -1)" style="font-size:12px;background:none;border:none;cursor:pointer;color:var(--text-light);">−</button>
+            ${item.qty}
+            <button class="ci-remove" onclick="changeQty('${item.name}', 1)" style="font-size:12px;background:none;border:none;cursor:pointer;color:var(--text-light);">+</button>
+          </div>
+        </div>
+        <div class="ci-right">
+          <span class="ci-price">$${(item.price * item.qty).toFixed(0)}</span>
+          <button class="ci-remove" onclick="removeFromCart('${item.name}')">&times;</button>
+        </div>
+      </div>`;
+  });
+
+  container.innerHTML = html;
+  totalEl.textContent = '$' + getTotal().toFixed(0);
+  totalArea.style.display = 'block';
+  formArea.style.display = 'block';
+}
+
+// ═══════ Pickup Times ═══════
+function populatePickupTimes() {
+  const select = document.getElementById('pickupTime');
+  const now = new Date();
+  const currentHour = now.getHours() + now.getMinutes() / 60;
+
+  // Opening hours: 11:00 - 20:00 (Mon-Thu), 11:00 - 21:00 (Fri-Sat)
+  const today = now.getDay(); // 0=Sun
+  const closeHour = (today === 5 || today === 6) ? 21 : 20;
+
+  // Generate slots from next rounded 30min to closing
+  let startMinutes = Math.ceil((currentHour + 0.5) * 2) / 2; // +30min lead time, round to :00 or :30
+
+  for (let h = Math.floor(startMinutes); h < closeHour; h++) {
+    for (let m of [0, 30]) {
+      if (h + m/60 < startMinutes) continue;
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const hour12 = h > 12 ? h - 12 : (h === 0 ? 12 : h);
+      const minStr = m === 0 ? '00' : '30';
+      select.innerHTML += `<option value="${h}:${minStr}">${hour12}:${minStr} ${ampm}</option>`;
+    }
+  }
+
+  if (select.options.length <= 1) {
+    select.innerHTML += '<option value="" disabled>No more slots today</option>';
+  }
+}
+
+// ═══════ Place Order ═══════
+function placeOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const time = document.getElementById('pickupTime').value;
+  const notes = document.getElementById('custNotes').value.trim();
+
+  if (!name) { alert('Please enter your name'); return; }
+  if (!phone) { alert('Please enter your phone number'); return; }
+  if (!email) { alert('Please enter your email'); return; }
+  if (!time) { alert('Please select a pickup time'); return; }
+  if (cart.length === 0) { alert('Your cart is empty'); return; }
+
+  // Generate order reference
+  const ref = 'TOB-' + Date.now().toString(36).toUpperCase().slice(-4);
+
+  // Build order data (ready for backend integration)
+  const order = {
+    ref: ref,
+    items: cart,
+    total: getTotal(),
+    customer: { name, phone, email },
+    pickupTime: time,
+    notes: notes,
+    placedAt: new Date().toISOString()
+  };
+
+  // Show confirmation
+  document.getElementById('orderContent').style.display = 'none';
+  document.getElementById('confirmation').classList.add('show');
+  document.getElementById('orderRef').textContent = ref;
+  document.getElementById('confirmPickupInfo').textContent =
+    `Pickup at ${time} · ${name} · ${cart.length} item(s) · $${getTotal().toFixed(0)}`;
+
+  // Clear cart
+  cart = [];
+  saveCart();
+
+  // TODO: Send to backend
+  console.log('Order placed:', order);
+}
+
+function resetOrder() {
+  document.getElementById('orderContent').style.display = 'block';
+  document.getElementById('confirmation').classList.remove('show');
+  renderCart();
+}
+
+// ═══════ Cart animation ═══════
+function animateCart() {
+  const sidebar = document.getElementById('cartSidebar');
+  sidebar.style.transition = 'transform 0.15s';
+  sidebar.style.transform = 'scale(0.98)';
+  setTimeout(() => { sidebar.style.transform = 'scale(1)'; }, 150);
+}
+
+// ═══════ Init ═══════
+document.addEventListener('DOMContentLoaded', function() {
+  loadCart();
+  renderCart();
+  populatePickupTimes();
+});
+</script>
+
+<script>
+document.querySelector(".nav-toggle")?.addEventListener("click", () => {
+  document.querySelector(".nav-links").classList.toggle("open");
+  document.querySelector(".nav-toggle").textContent =
+    document.querySelector(".nav-links").classList.contains("open") ? "✕" : "☰";
+});
+</script>
+</body>
+</html>

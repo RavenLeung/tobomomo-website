@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About  · TOBOMOMO</title>
+  <link rel="stylesheet" crossorigin href="/assets/styles-BQGMISUf.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-brand"><img src="/images/tobomomo.svg" alt="TOBOMOMO" style="height:32px; vertical-align:middle;"></a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/menu.html">Menu</a>
+      <a href="/order.html">Order</a>
+      <a href="/visit.html">Visit</a>
+      <a href="/about.html">About</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>About TOBOMOMO</h1>
+  <p>A fruit-forward grab-and-go food lab on Swanston Street</p>
+</div>
+
+<section class="section warm">
+  <div class="container narrow about-content reveal">
+
+    <p>
+      TOBOMOMO is a ground-floor concept at 237 Swanston St, Melbourne. We make fruit ice rolls on a cold pan while you watch, sell freeze-dried fruit snacks by the pack, and prepare Japanese bento boxes daily.
+    </p>
+
+    <p>
+      The idea is simple. Swanston Street is one of the busiest pedestrian streets in Australia. Thousands of people walk past every day &ndash; students, office workers, shoppers, tourists. Most of them are looking for something quick, real and interesting to eat. That is where we come in.
+    </p>
+
+    <p>
+      Our kitchen is open to the street. You can see the ice roll being made, taste the freeze-dried fruit at the counter, and grab a bento from the chilled island. Everything is designed to be understood in seconds and eaten on the go.
+    </p>
+
+    <p>
+      We are part of the JA Square hospitality group, operated under CHERRY (AUSTRALIA) HOLDINGS PTY LTD, a sister company of the Slimform Australia Group which has been operating in Melbourne since 1953.
+    </p>
+
+    <h2 style="font-size: 22px; margin-top: 40px;">Why the name?</h2>
+
+    <p>
+      TOBOMOMO is a brand name that stands on its own. We like how it sounds &ndash; playfully unfamiliar, easy to remember, and hard to confuse with anything else. It does not translate to anything in particular. It is just the name of the place that makes really good ice rolls on Swanston Street.
+    </p>
+
+  </div>
+</section>
+
+<div class="parallax" style="background-image: url('/images/interior.jpg'); height: 340px;">
+  <div class="parallax-overlay">
+    <div>
+      <h2>237 Swanston St</h2>
+      <p>Ground floor. Between the tram stop and the library.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>TOBOMOMO</h3>
+        <p>Fruit ice rolls, freeze-dried fruit<br>and Japanese bento on Swanston St.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <a href="/">Home</a>
+        <a href="/menu.html">Menu</a>
+        <a href="/order.html">Order</a>
+      <a href="/visit.html">Visit</a>
+        <a href="/about.html">About</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>237 Swanston St, Melbourne</p>
+        <p>customer@ja2square.com.au</p>
+        <p>+61 (0) 3 9969 7878</p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>CHERRY (AUSTRALIA) HOLDINGS PTY LTD  · ABN 33 664 058 628</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/src/main.js"></script>
+
+<script>
+document.querySelector(".nav-toggle")?.addEventListener("click", () => {
+  document.querySelector(".nav-links").classList.toggle("open");
+  document.querySelector(".nav-toggle").textContent =
+    document.querySelector(".nav-links").classList.contains("open") ? "✕" : "☰";
+});
+</script>
+</body>
+</html>
