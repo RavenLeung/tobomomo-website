@@ -197,7 +197,7 @@ h2 {
 }
 .hero-btn {
   display: inline-block;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Cormorant Garamond', 'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: var(--text-dark);
