@@ -1,22 +1,12 @@
-import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { defineConfig } from 'vite'
 
 export default defineConfig({
-  root: '.',
-  build: {
-    outDir: 'dist',
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        menu: resolve(__dirname, 'menu.html'),
-        order: resolve(__dirname, 'order.html'),
-        visit: resolve(__dirname, 'visit.html'),
-        about: resolve(__dirname, 'about.html'),
-      },
-    },
-  },
   server: {
+    host: '0.0.0.0',
     port: 3001,
-    open: false,
   },
-});
+  preview: {
+    host: '0.0.0.0',
+    port: 3001,
+  },
+})
