@@ -189,15 +189,38 @@ h2 {
   margin: 0 auto 28px;
   line-height: 1.65;
 }
-.hero-location {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-btn {
+  display: inline-block;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  background: rgba(255, 250, 240, 0.92);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.5px;
+}
+.hero-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+.hero-btn-outline {
+  background: transparent;
   color: rgba(255, 250, 240, 0.85);
-  border: 1px solid rgba(255, 250, 240, 0.25);
-  padding: 8px 16px;
+  border: 1px solid rgba(255, 250, 240, 0.35);
+}
+.hero-btn-outline:hover {
+  background: rgba(255, 250, 240, 0.10);
+  border-color: rgba(255, 250, 240, 0.6);
 }
 
 /* ═══ Feature Split ═══ */
